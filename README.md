@@ -1,4 +1,4 @@
-# Autômato
+# Macros
 
 > Antes chamado **Piphin Macro**. Os arquivos, pastas e dados continuam com o nome antigo.
 
@@ -15,7 +15,7 @@ Nada de programa de terceiros: o motor é o arquivo `lib/engine.cs` (código abe
 - **Analisador anti-macro**: mostra cada entrada como física, injetada ou do Piphin; mede intervalos, variação, tempo segurado e teleporte do mouse; desenha o histograma e dá um veredito com os motivos. Tem simulação de macro robótica e humanizada para comparar.
 - **Segurança**: tecla de pânico (<kbd>F12</kbd>) para tudo e solta qualquer tecla/botão preso; as entradas enviadas pelo Piphin são marcadas e nunca disparam outro atalho. Com atalhos ativos, fechar a janela deixa o app na bandeja.
 
-As teclas vão por **scancode** (funciona com DirectInput/Raw Input). Jogo aberto como administrador exige o Autômato como administrador. Anti-cheats online detectam macros: use nos seus jogos ou offline.
+As teclas vão por **scancode** (funciona com DirectInput/Raw Input). Jogo aberto como administrador exige o Macros como administrador. Anti-cheats online detectam macros: use nos seus jogos ou offline.
 
 ## Desenvolvimento
 ```
@@ -28,7 +28,7 @@ npm run module     # gera dist\piphin-module-macro-X.Y.Z.zip (módulo da Central
 ```
 
 ### Módulo da Central
-O Autômato também roda **dentro da Central** (1.1.0 ou mais novo), como módulo. O motor (`lib/`) e as telas (`web/`) são os mesmos do app separado; `module/` tem só o que muda dentro do Hub:
+O Macros também roda **dentro da Central** (1.1.0 ou mais novo), como módulo. O motor (`lib/`) e as telas (`web/`) são os mesmos do app separado; `module/` tem só o que muda dentro do Hub:
 - `module/backend.js`: liga o motor ao Hub (o mesmo papel do `main.js` no app separado);
 - `module/web/`: página sem barra de título e com as abas no topo, mais `shim.js`, que mantém a API `window.macro`.
 
