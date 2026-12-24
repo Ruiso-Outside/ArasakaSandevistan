@@ -138,7 +138,7 @@ function register(ctx, macros) {
     if (a.replace && !old) throw new Error(`Não existe macro chamada "${a.replace}" para substituir`);
     const mode = ["once", "repeat", "toggle", "hold"].includes(a.mode) ? a.mode : "once";
     const def = { ...(old || {}), id: old ? old.id : undefined, kind: "macro", name: String(a.name || "Macro da IA").slice(0, 80), enabled: a.enabled !== false,
-      hotkey, mode, repeat: n(a.repeat_times, 5, 1, 100000), jitter: n(a.random_delay_percent, 0, 0, 90), swallow: false,
+      hotkey, mode, repeat: n(a.repeat_times, 5, 1, 100000), jitter: n(a.random_delay_percent, 0, 0, 90), swallow: old ? !!old.swallow : false,
       process: String(a.only_in_program || "").trim().slice(0, 80), steps };
     const clash = conflict(hotkey, def.id);
     const m = macros.saveMacro(def);
