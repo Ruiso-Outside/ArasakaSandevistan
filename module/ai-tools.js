@@ -126,7 +126,7 @@ function describe(m) {
 
 function register(ctx, macros) {
   const conflict = (hk, selfId) => hk && macros.list.find((m) => m.id !== selfId && m.enabled && m.hotkey && m.hotkey.vk === hk.vk && (m.hotkey.mods || 0) === (hk.mods || 0));
-  const tell = (text) => ctx.host.notify("Arasaka Sandevistan", text).catch(() => {});
+  const tell = (text) => ctx.host.notify("Macros", text).catch(() => {});
 
   ctx.handle("tool:list_macros", () => ({ macros: macros.list.map(describe), panic_key: hotkeyName(macros.settings.panic), hotkeys_on: !!macros.settings.armed }));
 
@@ -138,16 +138,16 @@ function register(ctx, macros) {
     if (a.replace && !old) throw new Error(`Não existe macro chamada "${a.replace}" para substituir`);
     const mode = ["once", "repeat", "toggle", "hold"].includes(a.mode) ? a.mode : "once";
     const def = { ...(old || {}), id: old ? old.id : undefined, kind: "macro", name: String(a.name || "Macro da IA").slice(0, 80), enabled: a.enabled !== false,
-      hotkey, mode, repeat: n(a.repeat_times, 5, 1, 100000), jitter: n(a.random_delay_percent, 0, 0, 90), swallow: false,
+      hotkey, mode, repeat: n(a.repeat_times, 5, 1, 100000), jitter: n(a.random_delay_percent, 0, 0, 90), swallow: old ? !!old.swallow : false,
       process: String(a.only_in_program || "").trim().slice(0, 80), steps };
     const clash = conflict(hotkey, def.id);
     const m = macros.saveMacro(def);
     tell(`${old ? "A IA alterou" : "A IA criou"} a macro "${m.name}"`);
     return { ok: true, [old ? "updated" : "created"]: describe(m),
-      warnings: [!hotkey && "Sem atalho: a macro só roda pelo botão Testar no Arasaka Sandevistan.",
+      warnings: [!hotkey && "Sem atalho: a macro só roda pelo botão Testar no Macros.",
         clash && `O atalho ${hotkeyName(hotkey)} também é usado pela macro "${clash.name}".`,
-        !macros.settings.armed && "Os atalhos estão desligados no Arasaka Sandevistan."].filter(Boolean),
-      tip: `Para parar qualquer macro na hora: ${hotkeyName(macros.settings.panic)}. Dá para ajustar tudo no módulo Arasaka Sandevistan.` };
+        !macros.settings.armed && "Os atalhos estão desligados no Macros."].filter(Boolean),
+      tip: `Para parar qualquer macro na hora: ${hotkeyName(macros.settings.panic)}. Dá para ajustar tudo no módulo Macros.` };
   });
 
   ctx.handle("tool:configure_autoclicker", (a) => {
